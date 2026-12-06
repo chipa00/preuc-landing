@@ -1,0 +1,1166 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>PREUC · C — Preuniversitario PAES en La Serena</title>
+<meta name="description" content="Preuniversitario presencial en La Serena. Preparación PAES con grupos reducidos, atención uno a uno, guías y videos explicativos, y clases de acompañamiento.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+
+<style>
+/* ============================================================
+   SISTEMA DE DISEÑO
+   Cambia estos valores y cambia el sitio entero de golpe.
+   ============================================================ */
+:root {
+  /* Azules de marca */
+  --navy-950: #070B45;
+  --navy-900: #0B1270;
+  --navy:     #101C8E;
+  --blue:     #1E4FD8;
+
+  /* Neutros */
+  --ink:    #0F1430;
+  --muted:  #5A6180;
+  --line:   #E3E6F0;
+  --paper:  #FFFFFF;
+  --soft:   #F5F7FC;
+
+  /* Degradado de marca (el de la barra bajo el logo) */
+  --g1: #3FE0B0;   /* verde de la esfera del logo */
+  --g2: #1C86C9;
+  --g3: #17239B;   /* azul del logo */
+  --brand-gradient: linear-gradient(90deg, var(--g1) 0%, var(--g2) 50%, var(--g3) 100%);
+
+  /* Degradado del bloque superior */
+  --hero-gradient: linear-gradient(168deg, #070B45 0%, #0F1A86 46%, #1E4FD8 100%);
+
+  /* Sobre fondo azul */
+  --on-blue:       #FFFFFF;
+  --on-blue-muted: rgba(255,255,255,0.72);
+  --on-blue-line:  rgba(255,255,255,0.20);
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --maxw: 1180px;
+}
+
+/* El sitio es solo claro a propósito: la identidad depende del
+   contraste entre el bloque azul y el blanco de abajo. */
+html { color-scheme: light; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+h1, h2, h3, h4 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+img, svg { display: block; }
+
+.wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- ESCALA TIPOGRÁFICA ----------
+   Tres niveles de voz y nada más:
+   1. ETIQUETA  — mayúsculas, 11-12px, muy espaciada
+   2. TITULAR   — 800, apretado, grande
+   3. CUERPO    — 400, gris, cómodo de leer
+   ---------------------------------------- */
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px; height: 3px;
+  border-radius: 2px;
+  background: var(--brand-gradient);
+}
+.eyebrow.on-blue { color: var(--on-blue-muted); }
+.eyebrow.on-blue::before { background: #FFFFFF; }
+
+.display {
+  font-size: clamp(40px, 7.2vw, 76px);
+  font-weight: 800;
+  letter-spacing: -0.042em;
+  line-height: 1.0;
+}
+.h2 {
+  font-size: clamp(30px, 4.6vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+.lead { font-size: clamp(17px, 1.9vw, 20px); color: var(--muted); max-width: 56ch; }
+.lead.on-blue { color: var(--on-blue-muted); }
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- LOGO ----------
+   Es tu logo registrado, vectorizado desde el archivo original: no es
+   una imagen, así que se ve nítido a cualquier tamaño y no necesita
+   ningún archivo aparte. Sus colores salen de estas variables. */
+.logo {
+  --logo-ink: #17239B;   /* "Preuc c" */
+  --logo-sub: #5566B5;   /* "PREUNIVERSITARIO" y el ® */
+  --logo-d1:  #3FE0B0;   /* brillo de la esfera */
+  --logo-d2:  #0E9E77;   /* sombra de la esfera */
+  display: inline-flex; align-items: center; text-decoration: none; flex: none;
+}
+/* Para agrandar o achicar el logo cambia SOLO esta altura. */
+.logo-svg { height: 46px; width: auto; aspect-ratio: 222 / 67; }
+@media (max-width: 520px) { .logo-svg { height: 34px; } }
+
+/* Mismo dibujo sobre fondo oscuro, con otros colores. */
+.logo--light {
+  --logo-ink: #FFFFFF;
+  --logo-sub: #AFC0E8;
+  --logo-d1:  #6CF2CC;
+  --logo-d2:  #12B98A;
+}
+.logo-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- BARRA DE UTILIDAD ---------- */
+.utility {
+  background: var(--navy-950);
+  color: rgba(255,255,255,0.78);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.utility-inner { display: flex; align-items: center; gap: 24px; padding-block: 9px; }
+.utility a { text-decoration: none; color: inherit; }
+.utility a:hover { color: #FFFFFF; }
+.utility .spacer { margin-left: auto; }
+.utility .tel { font-weight: 600; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .utility .hide-sm { display: none; } }
+
+/* ---------- HEADER ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner { display: flex; align-items: center; gap: 28px; padding-block: 15px; }
+.topbar .logo { margin-right: auto; }
+
+.nav { display: flex; align-items: center; gap: 26px; }
+.nav a {
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-block: 6px;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { border-bottom-color: var(--blue); }
+
+/* El botón que va DENTRO del menú es solo para celular. En
+   escritorio ya está el de la derecha, así que aquí se oculta
+   para que no aparezca dos veces. */
+.nav .btn { display: none; }
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  width: 44px; height: 44px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+.menu-btn svg { width: 20px; height: 20px; stroke: var(--ink); }
+
+@media (max-width: 940px) {
+  .menu-btn { display: inline-flex; }
+  .topbar .btn-header { display: none; }
+  .nav {
+    position: absolute;
+    left: 0; right: 0; top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 8px var(--gutter) 20px;
+    display: none;
+  }
+  .nav.open { display: flex; }
+  .nav a { padding-block: 14px; border-bottom: 1px solid var(--line); }
+  .nav .btn { display: inline-flex; margin-top: 16px; }
+}
+
+/* ---------- BOTONES ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease, color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary { background: var(--navy-900); color: #FFFFFF; }
+.btn-primary:hover { background: var(--blue); }
+.btn-outline { background: transparent; color: var(--navy-900); border-color: var(--line); }
+.btn-outline:hover { border-color: var(--navy-900); }
+
+/* Variantes sobre el bloque azul */
+.btn-light { background: #FFFFFF; color: var(--navy-900); }
+.btn-light:hover { background: #EAF0FF; }
+.btn-outline-light { background: transparent; color: #FFFFFF; border-color: var(--on-blue-line); }
+.btn-outline-light:hover { border-color: #FFFFFF; background: rgba(255,255,255,0.08); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.on-blue-zone a:focus-visible, .on-blue-zone button:focus-visible { outline-color: #FFFFFF; }
+
+/* ============================================================
+   BLOQUE AZUL — hero + planes
+   ============================================================ */
+.blue-zone {
+  position: relative;
+  background: var(--hero-gradient);
+  color: var(--on-blue);
+  overflow: hidden;
+}
+/* Brillo suave arriba a la derecha, da profundidad al degradado */
+.blue-zone::before {
+  content: "";
+  position: absolute;
+  top: -22%; right: -12%;
+  width: min(720px, 85vw); aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(96,152,255,0.38) 0%, rgba(96,152,255,0) 68%);
+  pointer-events: none;
+}
+.blue-zone > * { position: relative; }
+
+/* Puntos decorativos: el mismo motivo del logo, en grande */
+.deco-dots {
+  position: absolute;
+  right: clamp(-40px, -2vw, 0px);
+  bottom: -60px;
+  width: clamp(180px, 26vw, 340px);
+  opacity: 0.17;
+  pointer-events: none;
+}
+@media (max-width: 900px) { .deco-dots { display: none; } }
+
+.hero { padding-block: clamp(56px, 9vw, 104px) clamp(40px, 6vw, 64px); }
+.hero .display { margin: 20px 0 22px; max-width: 15ch; }
+.hero .display em { font-style: normal; color: #8FE3FF; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+/* ---------- PORTADA EN DOS COLUMNAS ----------
+   Texto a la izquierda, tarjeta del ensayo a la derecha.
+   Bajo los 920px se apilan solas, una encima de otra. */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: clamp(32px, 5vw, 60px);
+  align-items: center;
+}
+@media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
+
+/* ---------- TARJETA DE ENSAYO ABIERTO ----------
+   Reemplaza a la típica foto de modelo: se dibuja entera con
+   CSS, así que no necesitas ninguna imagen. */
+.event-card {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: clamp(26px, 3vw, 34px);
+  box-shadow: 0 24px 64px rgba(7, 11, 69, 0.38);
+  min-width: 0;
+}
+.event-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.event-title {
+  font-size: clamp(21px, 2.3vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  margin-top: 10px;
+}
+.event-date { display: flex; align-items: baseline; gap: 14px; margin-top: 22px; }
+.event-day {
+  font-size: clamp(62px, 9vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.82;
+  color: var(--navy-900);
+}
+.event-month {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--blue);
+}
+.event-rule { height: 3px; border-radius: 2px; background: var(--brand-gradient); margin: 22px 0 18px; }
+.event-meta { display: grid; gap: 8px; font-size: 15px; color: var(--muted); }
+.event-meta b { color: var(--ink); font-weight: 700; }
+.event-card .btn { width: 100%; margin-top: 22px; }
+
+/* Cifras dentro del azul */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  padding-block: clamp(32px, 5vw, 48px);
+  border-top: 1px solid var(--on-blue-line);
+}
+.stat-num {
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.stat-rule { width: 40px; height: 3px; border-radius: 2px; background: var(--brand-gradient); margin: 14px 0 10px; }
+.stat-label { font-size: 15px; color: var(--on-blue-muted); }
+@media (max-width: 720px) { .stats { grid-template-columns: 1fr; gap: 26px; } }
+
+/* ---------- PLANES (dentro del azul) ---------- */
+.plans { padding-block: clamp(48px, 7vw, 80px) clamp(64px, 9vw, 104px); }
+.section-head { margin-bottom: clamp(32px, 4vw, 48px); }
+.section-head .h2 { margin: 18px 0 14px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; align-items: stretch; }
+
+.card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--on-blue-line);
+  border-radius: var(--radius);
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  backdrop-filter: blur(6px);
+}
+.card-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--on-blue-muted);
+  margin-bottom: 16px;
+}
+.card h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.card-price {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-blue-muted);
+  margin: 8px 0 22px;
+}
+.card ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 11px; font-size: 15.5px; }
+.card li { position: relative; padding-left: 24px; color: var(--on-blue-muted); line-height: 1.5; }
+.card li::before {
+  content: "";
+  position: absolute; left: 0; top: 9px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #FFFFFF;
+}
+.card .btn { margin-top: auto; width: 100%; }
+
+/* La tarjeta destacada se invierte: blanca sobre el azul */
+.card.featured { background: #FFFFFF; border-color: #FFFFFF; }
+.card.featured h3 { color: var(--navy-900); }
+.card.featured .card-tag { color: var(--blue); }
+.card.featured .card-price { color: var(--muted); }
+.card.featured li { color: var(--muted); }
+.card.featured li::before { background: var(--blue); }
+
+/* ---------- PLAN DE LENGUAJE ----------
+   El rojo se aplica a la tarjeta completa, no como un detalle suelto
+   sobre el azul. Así se distingue de verdad, el texto se sigue leyendo
+   bien encima, y el rojo profundo convive con el azul marino en vez
+   de pelearse con él. Para cambiar el tono, toca solo estos valores. */
+.card--lenguaje {
+  background: linear-gradient(165deg, #8E1B2C 0%, #B82A3E 100%);
+  border-color: rgba(255, 170, 180, 0.46);
+}
+.card--lenguaje .card-tag  { color: #FFD4D8; }
+.card--lenguaje li         { color: rgba(255, 255, 255, 0.88); }
+.card--lenguaje li::before { background: #FFD4D8; }
+
+/* Rótulo que separa los planes anuales de los intensivos. */
+.plans-group {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-blue-muted);
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--on-blue-line);
+}
+.plans-group b { color: #FFFFFF; font-weight: 800; }
+.cards + .plans-group { margin-top: 46px; }
+
+/* ---------- FORMULARIO ---------- */
+.consent { display: flex; gap: 11px; align-items: flex-start; }
+.consent input[type="checkbox"] {
+  width: 18px; height: 18px; min-height: 0; flex: none;
+  margin-top: 3px; accent-color: var(--blue);
+}
+.consent label {
+  font-size: 14.5px; font-weight: 400; line-height: 1.5;
+  letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0;
+}
+.consent a { color: var(--blue); }
+
+/* Campo trampa para robots de spam: invisible para las personas. */
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Los tres estados del aviso que aparece bajo el botón. */
+.form-note[data-estado="error"]  { background: #FFEBEC; color: #8E1B2C; }
+.form-note[data-estado="espera"] { background: var(--soft); color: var(--muted); }
+.btn[disabled] { opacity: .55; cursor: progress; transform: none; }
+
+/* Aviso de privacidad plegable */
+.privacidad { border-top: 1px solid var(--line); padding-top: 18px; }
+.privacidad summary { font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.privacidad p { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 12px 0 0; }
+
+/* ============================================================
+   ZONA BLANCA
+   ============================================================ */
+.section { padding-block: clamp(64px, 9vw, 112px); }
+.section.alt { background: var(--soft); }
+.section .section-head .h2 { color: var(--ink); }
+
+/* ---------- ESCALA PAES ---------- */
+.scale-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(28px, 4vw, 44px);
+}
+.scale-track { position: relative; height: 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.scale-zone { position: absolute; inset-block: 0; left: 66.7%; width: 33.3%; background: var(--brand-gradient); }
+.scale-ticks { position: relative; height: 32px; margin-top: 10px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+.tick { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.tick:first-child { transform: none; }
+.tick:last-child { transform: translateX(-100%); }
+.scale-note { font-size: 16px; color: var(--muted); margin-top: 14px; max-width: 62ch; }
+.scale-note b { color: var(--ink); font-weight: 700; }
+
+/* ---------- PASOS ---------- */
+.steps { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.step { min-width: 0; border-top: 3px solid var(--line); padding-top: 22px; }
+.step:nth-child(1) { border-top-color: var(--g1); }
+.step:nth-child(2) { border-top-color: var(--g2); }
+.step:nth-child(3) { border-top-color: var(--g3); }
+.step:nth-child(4) { border-top-color: var(--navy-900); }
+.step-n {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.step h3 { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 8px; }
+.step p { font-size: 16px; color: var(--muted); }
+
+/* ---------- TABLA ---------- */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 16px; }
+th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line); }
+th {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--soft);
+  white-space: nowrap;
+}
+td { color: var(--muted); }
+td:first-child { color: var(--ink); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+td.when { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+
+/* ---------- SEDES ---------- */
+/* Con una sola sede, el bloque se limita en ancho para que no quede
+   una tarjeta estirada a lo largo de toda la pantalla. */
+.venues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; max-width: 720px; }
+.venue { background: var(--paper); padding: 26px 24px; }
+.venue h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+.venue p { font-size: 15px; color: var(--muted); }
+
+/* ---------- CONTACTO ---------- */
+.contact-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+form { display: grid; gap: 18px; }
+label { font-size: 12.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 8px; }
+input, select, textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  min-height: 48px;
+}
+input:hover, select:hover, textarea:hover { border-color: #C9D0E4; }
+textarea { resize: vertical; min-height: 120px; }
+.form-note {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy-900);
+  background: #EAF0FF;
+  border-radius: var(--radius-sm);
+  padding: 15px 18px;
+}
+
+.info-block { display: grid; gap: 26px; background: var(--soft); border-radius: var(--radius); padding: clamp(26px, 3.5vw, 36px); }
+.info-item h3 { font-size: 11.5px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+.info-item .big { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.info-item p { color: var(--muted); }
+.info-item .big { color: var(--ink); }
+
+/* ---------- CTA FINAL ---------- */
+.cta { background: var(--navy-950); color: #FFFFFF; }
+.cta-inner { padding-block: clamp(56px, 8vw, 88px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
+.cta .h2 { max-width: 18ch; }
+.cta p { color: var(--on-blue-muted); margin-top: 14px; max-width: 44ch; }
+
+/* ---------- PIE ---------- */
+footer { background: var(--navy-950); color: rgba(255,255,255,0.6); border-top: 1px solid rgba(255,255,255,0.12); padding-block: 36px; font-size: 14.5px; }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 18px 36px; justify-content: space-between; align-items: center; }
+footer a { text-decoration: none; }
+footer a:hover { color: #FFFFFF; }
+</style>
+
+<!-- El logo se define una sola vez aquí y se reutiliza arriba y en el pie. -->
+<svg class="logo-sprite" aria-hidden="true"><symbol id="marca" viewBox="0 0 222 67"><defs><radialGradient id="esf" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="var(--logo-d1,#3FE0B0)"/><stop offset="1" stop-color="var(--logo-d2,#0E9E77)"/></radialGradient></defs><g fill="var(--logo-sub,#5566B5)" fill-rule="evenodd"><path d="M71.77 14.69C71.57 14.52 71.22 14.08 71.01 13.71C70.60 13.01 69.98 12.37 69.60 12.25C69.44 12.20 69.31 12.25 69.13 12.42C68.82 12.70 68.71 12.97 68.59 13.75C68.45 14.56 68.29 14.80 67.84 14.80C67.65 14.80 67.40 14.75 67.28 14.69C66.86 14.46 66.80 14.07 66.80 11.35C66.80 8.29 66.82 8.22 67.64 7.84C68.16 7.60 68.24 7.60 69.73 7.64C70.58 7.67 71.46 7.74 71.67 7.79C72.20 7.94 73.26 9.02 73.35 9.52C73.43 9.97 73.25 10.42 72.72 11.01C72.50 11.26 72.28 11.58 72.25 11.73C72.16 12.09 72.33 12.55 72.86 13.36C73.24 13.93 73.31 14.11 73.26 14.38C73.19 14.87 73.03 15.00 72.56 15.00C72.24 15.00 72.06 14.93 71.77 14.69Z M77.21 14.75C76.89 14.33 76.83 13.69 76.85 11.07C76.87 8.25 76.87 8.25 77.71 7.82C78.13 7.60 78.23 7.59 79.90 7.62C81.72 7.66 82.04 7.72 82.29 8.11C82.35 8.22 82.38 8.40 82.35 8.52C82.24 8.85 81.70 9.00 80.59 9.00C79.50 9.00 78.90 9.13 78.64 9.41C78.41 9.66 78.54 9.93 79.03 10.21C79.38 10.41 79.57 10.44 80.15 10.43C81.04 10.41 81.56 10.54 81.76 10.85C81.90 11.07 81.91 11.15 81.79 11.41C81.61 11.87 80.96 12.13 80.26 12.05C79.63 11.97 79.10 12.15 78.85 12.54C78.61 12.91 78.73 13.25 79.21 13.57C79.53 13.78 79.70 13.83 80.08 13.80C80.87 13.74 81.57 13.77 81.79 13.89C82.06 14.04 82.33 14.56 82.25 14.80C82.19 14.99 82.08 15.00 79.80 15.00L77.41 15.00L77.21 14.75Z M87.49 14.76C86.75 14.25 86.51 13.26 86.49 10.59C86.48 8.95 86.51 8.58 86.64 8.31C86.94 7.74 87.64 7.66 87.97 8.16C88.11 8.38 88.13 8.73 88.14 10.58C88.15 12.49 88.17 12.79 88.34 13.10C88.56 13.53 88.88 13.79 89.16 13.80C89.58 13.80 90.30 13.48 90.59 13.14C90.76 12.96 90.94 12.62 91.00 12.41C91.06 12.18 91.09 11.28 91.08 10.25L91.05 8.49L91.33 8.24C91.71 7.91 92.23 7.92 92.56 8.25L92.81 8.50L92.78 10.78C92.75 13.04 92.75 13.05 92.47 13.62C92.31 13.94 91.99 14.37 91.73 14.60L91.27 15.00L89.56 15.00C87.91 15.00 87.83 14.99 87.49 14.76Z M101.01 14.82C100.69 14.65 100.48 14.34 99.17 12.22C98.81 11.63 98.49 11.47 98.22 11.74C98.08 11.88 98.06 12.08 98.08 12.94C98.10 13.70 98.07 14.08 97.96 14.34C97.67 15.04 96.95 15.07 96.56 14.40C96.37 14.09 96.35 13.88 96.35 12.45C96.35 10.41 96.49 8.53 96.67 8.18C96.82 7.87 97.30 7.70 97.70 7.80C97.99 7.87 99.10 9.20 99.45 9.90C99.79 10.58 100.31 11.00 100.80 11.00C101.30 11.00 101.34 10.88 101.25 9.60C101.18 8.64 101.18 8.61 101.43 8.36C102.00 7.79 102.67 7.99 102.83 8.78C102.87 9.00 102.87 10.37 102.83 11.82C102.73 14.96 102.72 15.00 101.87 15.00C101.56 15.00 101.21 14.93 101.01 14.82Z M114.07 14.62C113.98 14.42 113.86 14.05 113.80 13.80C113.73 13.55 113.53 13.12 113.33 12.84C113.08 12.47 112.92 12.05 112.76 11.38C112.61 10.74 112.42 10.25 112.15 9.82C111.71 9.10 111.62 8.46 111.93 8.12C112.41 7.60 112.90 7.83 113.52 8.86C113.92 9.54 114.00 9.77 114.10 10.50C114.25 11.68 114.36 11.99 114.67 12.06C115.22 12.20 115.78 11.41 116.04 10.12C116.21 9.29 116.62 8.48 116.97 8.24C117.11 8.16 117.37 8.06 117.55 8.03C117.82 7.99 117.94 8.03 118.15 8.24C118.49 8.58 118.45 8.82 117.97 9.63C117.77 9.95 117.52 10.54 117.40 10.93C117.28 11.33 117.01 11.96 116.81 12.35C116.60 12.73 116.35 13.36 116.25 13.73C116.15 14.11 115.96 14.55 115.83 14.71C115.60 14.98 115.53 15.00 114.91 15.00L114.23 15.00L114.07 14.62Z M122.02 14.88C121.77 14.56 121.70 13.84 121.70 11.25C121.70 8.72 121.71 8.53 121.90 8.22C122.24 7.66 122.60 7.58 124.54 7.62C126.00 7.65 126.31 7.68 126.65 7.85C127.17 8.11 127.25 8.50 126.84 8.77C126.61 8.92 126.28 8.96 125.07 9.00C123.66 9.05 123.57 9.06 123.39 9.29C123.14 9.60 123.15 9.83 123.44 10.16C123.67 10.43 123.70 10.44 124.82 10.44C125.73 10.45 126.01 10.49 126.23 10.63C126.79 10.99 126.63 11.67 125.92 11.97C125.63 12.09 125.35 12.11 124.69 12.06C123.93 12.00 123.80 12.02 123.59 12.19C123.39 12.35 123.35 12.48 123.35 12.89C123.35 13.28 123.40 13.45 123.57 13.62C123.78 13.83 123.87 13.84 124.90 13.81C126.22 13.78 126.60 13.88 126.85 14.34C127.20 14.99 127.18 15.00 124.52 15.00C122.72 15.00 122.10 14.97 122.02 14.88Z M131.33 14.76L131.05 14.52L130.99 11.84C130.96 10.37 130.96 9.01 131.01 8.83C131.11 8.36 131.35 8.03 131.73 7.83C132.00 7.68 132.30 7.65 133.70 7.66C135.85 7.67 136.29 7.79 136.96 8.53C137.83 9.50 137.85 9.90 137.05 10.87C136.80 11.18 136.57 11.54 136.54 11.67C136.45 12.03 136.64 12.57 137.11 13.31C137.75 14.30 137.67 15.00 136.93 15.00C136.39 15.00 135.84 14.63 135.43 14.00C134.99 13.33 134.44 12.73 134.08 12.54C133.38 12.18 132.97 12.51 132.75 13.61C132.56 14.51 132.45 14.74 132.13 14.89C131.78 15.05 131.64 15.03 131.33 14.76Z M141.77 14.69C141.29 14.30 141.10 13.92 141.10 13.38C141.10 12.88 141.32 12.50 141.61 12.50C141.72 12.50 141.99 12.67 142.23 12.88C142.73 13.34 143.72 13.82 144.18 13.82C144.86 13.82 145.28 13.24 144.99 12.71C144.90 12.55 144.64 12.37 144.30 12.24C142.80 11.65 142.34 11.42 141.83 10.96C141.20 10.39 141.00 10.05 141.00 9.55C141.00 9.24 141.09 9.09 141.62 8.54C142.34 7.78 142.81 7.60 144.00 7.60C145.11 7.60 145.75 7.82 146.32 8.40C146.71 8.78 146.80 8.94 146.80 9.22C146.80 9.90 146.22 10.03 145.42 9.51C144.76 9.09 143.99 8.93 143.45 9.11C142.70 9.37 142.94 9.88 143.98 10.26C144.73 10.52 145.92 11.09 146.32 11.37C147.40 12.11 147.36 13.94 146.25 14.70L145.81 15.00L143.98 15.00L142.15 15.00L141.77 14.69Z M158.35 14.83C158.26 14.74 158.14 14.56 158.09 14.43C158.04 14.30 158.00 13.15 158.00 11.89C158.00 9.59 158.00 9.59 157.76 9.35C157.63 9.22 157.39 9.08 157.23 9.05C156.40 8.88 156.20 8.79 156.14 8.56C155.96 7.81 156.73 7.57 159.13 7.62C160.54 7.64 160.91 7.68 161.17 7.83C161.95 8.25 161.78 8.76 160.76 9.10C159.64 9.47 159.67 9.40 159.71 11.26C159.76 13.95 159.73 14.24 159.31 14.69C158.98 15.04 158.61 15.09 158.35 14.83Z M169.30 14.72C169.18 14.57 168.96 14.27 168.81 14.05C168.62 13.78 168.33 13.55 167.89 13.32C167.53 13.15 167.16 13.00 167.07 13.00C166.83 13.00 166.25 13.54 165.96 14.05C165.63 14.61 165.25 14.90 164.85 14.90C164.53 14.90 164.29 14.71 164.17 14.37C164.13 14.27 164.21 13.86 164.34 13.47C164.48 13.07 164.66 12.47 164.76 12.13C164.85 11.78 165.12 11.20 165.36 10.84C165.60 10.48 165.82 10.01 165.86 9.81C166.04 8.75 166.31 8.21 166.82 7.90C167.20 7.67 167.39 7.65 167.76 7.82C167.96 7.91 168.15 8.21 168.52 9.00C168.80 9.58 169.13 10.36 169.26 10.73C169.39 11.10 169.67 11.76 169.89 12.18C170.37 13.13 170.62 13.94 170.54 14.29C170.37 14.98 169.69 15.22 169.30 14.72Z M174.43 14.80C173.94 14.50 173.89 14.14 173.92 11.20C173.95 8.25 173.95 8.25 174.82 7.82C175.27 7.59 175.31 7.59 177.02 7.68C179.02 7.78 179.26 7.86 179.99 8.71C180.70 9.54 180.66 10.06 179.80 11.05C179.19 11.76 179.24 12.24 180.07 13.44C180.41 13.94 180.50 14.43 180.30 14.81C180.15 15.09 179.43 15.07 178.99 14.77C178.80 14.65 178.40 14.16 178.08 13.70C177.77 13.23 177.35 12.72 177.14 12.57C176.39 12.02 175.97 12.37 175.76 13.70C175.64 14.40 175.57 14.58 175.35 14.77C175.03 15.05 174.85 15.06 174.43 14.80Z M184.63 14.90C184.51 14.85 184.33 14.66 184.24 14.48C184.10 14.21 184.07 13.75 184.04 11.50C184.00 8.75 184.05 8.29 184.40 8.10C184.50 8.04 184.75 8.00 184.95 8.00C185.22 8.00 185.39 8.08 185.61 8.29L185.90 8.58L185.90 11.30C185.90 14.06 185.85 14.47 185.49 14.77C185.28 14.94 184.88 15.00 184.63 14.90Z M191.02 14.78C190.63 14.50 189.96 13.70 189.67 13.15C189.47 12.80 189.45 12.59 189.45 11.35C189.45 9.69 189.46 9.66 190.52 8.63C191.12 8.05 191.36 7.89 191.81 7.76C192.73 7.50 193.08 7.47 193.78 7.60C194.69 7.77 195.05 7.97 195.76 8.71C196.31 9.29 196.39 9.43 196.58 10.16C196.85 11.16 196.86 11.65 196.59 12.60C196.33 13.55 196.02 14.08 195.43 14.59L194.95 15.00L193.15 15.00C191.44 15.00 191.33 14.99 191.02 14.78Z M57.86 14.66C57.47 14.28 57.39 13.59 57.42 10.88L57.45 8.41L57.75 8.10C57.91 7.94 58.20 7.75 58.39 7.70C58.86 7.57 61.02 7.58 61.60 7.71C62.23 7.85 62.76 8.23 63.11 8.77C63.35 9.16 63.40 9.34 63.40 9.84C63.39 10.68 63.15 11.17 62.44 11.75C62.12 12.01 61.74 12.27 61.60 12.32C61.46 12.37 61.03 12.38 60.63 12.34C60.04 12.29 59.85 12.31 59.65 12.44C59.32 12.66 59.15 13.02 59.02 13.79C58.95 14.14 58.84 14.53 58.75 14.66C58.55 14.97 58.16 14.97 57.86 14.66Z M107.01 14.71C106.90 14.60 106.77 14.34 106.71 14.13C106.56 13.61 106.57 8.93 106.71 8.51C106.84 8.14 107.06 8.00 107.50 8.00C107.94 8.00 108.16 8.14 108.29 8.51C108.43 8.93 108.44 13.61 108.29 14.13C108.16 14.63 107.87 14.90 107.50 14.90C107.33 14.90 107.11 14.81 107.01 14.71Z M150.99 14.46C150.80 14.03 150.79 13.83 150.82 11.21C150.85 8.63 150.86 8.40 151.04 8.21C151.29 7.94 151.83 7.93 152.09 8.19C152.20 8.30 152.32 8.54 152.35 8.72C152.38 8.90 152.40 10.23 152.38 11.67C152.35 14.14 152.34 14.30 152.14 14.57C151.99 14.77 151.83 14.86 151.56 14.88C151.21 14.91 151.18 14.89 150.99 14.46Z M193.98 13.60C194.79 13.08 195.01 12.64 195.03 11.47C195.05 10.77 195.01 10.57 194.78 10.07C194.54 9.56 194.45 9.47 193.98 9.25C192.94 8.76 192.15 9.01 191.49 10.02C191.13 10.58 191.10 10.69 191.10 11.32C191.10 12.06 191.27 12.60 191.63 12.99C192.10 13.49 192.82 14.00 193.08 14.00C193.23 14.00 193.63 13.82 193.98 13.60Z M167.59 11.47C167.77 11.24 167.84 10.72 167.70 10.55C167.54 10.36 167.45 10.36 167.26 10.56C167.08 10.74 167.05 11.12 167.20 11.41C167.33 11.63 167.43 11.65 167.59 11.47Z M60.96 10.71C61.43 10.49 61.70 10.17 61.70 9.80C61.70 9.31 61.44 9.15 60.49 9.05C59.97 9.00 59.76 9.02 59.52 9.14C58.90 9.46 58.82 10.04 59.34 10.56C59.62 10.84 59.75 10.90 60.11 10.90C60.35 10.90 60.74 10.81 60.96 10.71Z M70.62 10.54C70.94 10.37 71.30 9.93 71.30 9.69C71.30 9.29 70.28 8.83 69.65 8.94C69.23 9.02 68.66 9.41 68.62 9.64C68.57 9.86 69.13 10.47 69.55 10.66C69.87 10.79 70.17 10.76 70.62 10.54Z M177.69 10.52C178.15 10.30 178.44 9.89 178.35 9.61C178.26 9.30 177.90 9.10 177.29 9.01C176.50 8.88 175.80 9.22 175.80 9.74C175.80 9.96 176.40 10.62 176.70 10.73C176.90 10.81 177.27 10.73 177.69 10.52Z M134.75 10.51C135.26 10.28 135.53 9.98 135.48 9.69C135.39 9.08 134.10 8.79 133.26 9.19C132.77 9.43 132.65 9.62 132.81 9.91C132.96 10.19 133.79 10.70 134.09 10.70C134.24 10.70 134.53 10.61 134.75 10.51Z"/><path d="M218.3 26.35683453237411Q218.3 27.176978417266195 217.93776978417267 27.826258992805766Q217.57553956834533 28.475539568345337 216.92625899280574 28.84460431654678Q216.27697841726618 29.213669064748217 215.4568345323741 29.213669064748217Q214.636690647482 29.213669064748217 213.98741007194243 28.84460431654678Q213.33812949640287 28.475539568345337 212.96906474820145 27.826258992805766Q212.6 27.176978417266195 212.6 26.35683453237411Q212.6 25.53669064748202 212.96906474820145 24.887410071942448Q213.33812949640287 24.238129496402877 213.98741007194243 23.86906474820144Q214.636690647482 23.5 215.4568345323741 23.5Q216.27697841726618 23.5 216.92625899280574 23.86906474820144Q217.57553956834533 24.238129496402877 217.93776978417267 24.887410071942448Q218.3 25.53669064748202 218.3 26.35683453237411ZM217.63021582733813 26.35683453237411Q217.63021582733813 25.3589928057554 217.03561151079137 24.74388489208633Q216.4410071942446 24.128776978417264 215.4568345323741 24.128776978417264Q214.4589928057554 24.128776978417264 213.87122302158275 24.74388489208633Q213.28345323741007 25.3589928057554 213.28345323741007 26.35683453237411Q213.28345323741007 27.354676258992814 213.87122302158275 27.969784172661882Q214.4589928057554 28.58489208633095 215.4568345323741 28.58489208633095Q216.4410071942446 28.58489208633095 217.03561151079137 27.969784172661882Q217.63021582733813 27.354676258992814 217.63021582733813 26.35683453237411ZM216.15395683453238 26.67122302158274 216.87841726618706 27.792086330935263H215.83956834532376L215.23812949640288 26.766906474820154H215.14244604316548V27.792086330935263H214.28129496402877V24.853237410071944H215.66187050359713Q216.14028776978418 24.853237410071944 216.4273381294964 25.119784172661873Q216.71438848920863 25.386330935251802 216.71438848920863 25.810071942446047Q216.71438848920863 26.11079136690648 216.56402877697843 26.3363309352518Q216.4136690647482 26.561870503597127 216.15395683453238 26.67122302158274ZM215.14244604316548 26.069784172661876H215.60719424460433Q215.71654676258993 26.069784172661876 215.79172661870504 26.00827338129497Q215.86690647482015 25.946762589928063 215.86690647482015 25.83741007194245Q215.86690647482015 25.728057553956837 215.79172661870504 25.67338129496403Q215.71654676258993 25.618705035971228 215.60719424460433 25.618705035971228H215.14244604316548Z"/></g><path fill="var(--logo-ink,#17239B)" fill-rule="evenodd" d="M78.35 54.94C76.46 54.72 73.78 54.06 72.90 53.59C72.71 53.49 72.17 53.22 71.70 53.00C67.90 51.19 64.39 47.32 62.97 43.37C62.25 41.39 62.15 40.77 62.15 38.40C62.16 35.93 62.28 35.14 62.99 33.17C63.83 30.82 65.35 28.44 67.07 26.80C69.64 24.36 72.29 22.99 76.05 22.18C76.61 22.06 77.55 21.97 78.55 21.93C80.34 21.87 81.05 21.96 82.84 22.51C83.95 22.85 86.14 23.91 86.75 24.40C86.97 24.58 87.28 24.79 87.45 24.87C87.83 25.07 88.55 25.69 89.87 26.95C90.99 28.02 91.96 29.12 92.78 30.25C93.44 31.16 94.73 33.25 94.90 33.70C94.97 33.89 95.18 34.34 95.36 34.70C95.54 35.06 95.76 35.60 95.84 35.90C96.08 36.75 96.30 38.28 96.23 38.63C96.14 39.12 95.93 39.48 95.68 39.56C95.55 39.60 89.06 39.64 81.25 39.64L67.05 39.65L66.68 39.88C66.31 40.11 66.10 40.51 66.10 40.99C66.10 41.50 66.91 43.63 67.47 44.64C67.79 45.19 68.30 45.99 68.61 46.40C69.29 47.29 70.49 48.48 71.41 49.17C72.03 49.64 73.87 50.60 74.55 50.81C75.57 51.13 77.28 51.42 78.45 51.47C79.53 51.51 79.95 51.49 80.90 51.31C81.53 51.19 82.38 51.00 82.78 50.90C83.76 50.63 85.51 49.74 86.48 49.01C87.36 48.35 88.57 47.08 89.48 45.85C90.16 44.93 90.44 44.66 90.83 44.51C90.99 44.45 91.83 44.40 92.74 44.40C94.24 44.40 94.38 44.42 94.55 44.60C94.75 44.82 94.77 45.30 94.60 45.75C94.45 46.14 93.50 47.67 92.83 48.59C92.20 49.45 90.35 51.30 89.69 51.74C89.45 51.90 88.93 52.25 88.53 52.52C88.14 52.78 87.78 53.00 87.74 53.00C87.70 53.00 87.23 53.20 86.70 53.45C84.63 54.42 80.39 55.17 78.35 54.94Z M110.45 54.74C109.89 54.67 108.83 54.47 108.10 54.31C107.00 54.06 106.54 53.90 105.65 53.45C102.11 51.66 100.03 48.35 99.24 43.29C99.10 42.41 99.06 40.79 99.00 32.95C98.95 26.32 98.96 23.58 99.04 23.41C99.10 23.28 99.28 23.07 99.43 22.96C99.66 22.79 99.89 22.74 100.72 22.72C101.47 22.69 101.83 22.72 102.15 22.85C102.95 23.15 102.90 22.45 102.90 33.28C102.90 43.95 102.87 43.49 103.59 45.61C104.04 46.97 104.07 47.03 104.75 47.95C105.50 48.95 106.31 49.62 107.52 50.20C109.77 51.29 111.96 51.52 115.05 51.00C116.11 50.83 116.39 50.73 117.49 50.19C118.58 49.65 118.84 49.47 119.65 48.69C120.36 48.00 120.68 47.60 121.12 46.83C121.71 45.77 121.91 45.26 122.15 44.12C122.28 43.49 122.30 41.95 122.30 33.40L122.30 23.42L122.55 23.11C122.91 22.70 123.61 22.56 124.75 22.68C125.61 22.78 125.89 22.91 126.11 23.32C126.16 23.42 126.20 29.57 126.21 38.19C126.21 54.68 126.28 53.34 125.46 53.65C125.12 53.78 124.78 53.81 124.01 53.78C123.03 53.75 122.99 53.74 122.69 53.44C122.41 53.16 122.37 53.03 122.30 52.38C122.26 51.96 122.20 51.58 122.16 51.51C122.12 51.45 121.93 51.40 121.75 51.40C121.47 51.40 121.25 51.53 120.55 52.13C119.33 53.18 117.95 53.91 116.34 54.35C115.63 54.54 114.73 54.74 114.35 54.80C113.40 54.93 111.66 54.91 110.45 54.74Z M143.05 54.64C141.53 54.37 139.80 53.90 139.22 53.61C138.91 53.45 138.36 53.20 138.01 53.06C137.66 52.92 137.23 52.70 137.06 52.57C136.89 52.44 136.53 52.21 136.25 52.05C134.85 51.25 133.07 49.64 131.92 48.14C129.34 44.78 128.27 41.58 128.43 37.70C128.52 35.62 128.84 34.15 129.55 32.54C129.86 31.83 130.19 31.14 130.28 31.00C130.37 30.86 130.60 30.46 130.80 30.10C131.52 28.79 133.25 26.84 134.59 25.81C136.22 24.56 138.48 23.29 140.00 22.77C140.87 22.47 142.08 22.16 142.98 22.00C144.03 21.82 146.88 21.87 148.20 22.09C151.78 22.71 155.06 24.40 157.21 26.74C157.93 27.53 158.75 28.60 159.01 29.13C159.13 29.36 159.38 29.76 159.56 30.03C160.12 30.84 160.20 31.40 159.84 31.98C159.70 32.19 159.63 32.20 158.39 32.20C157.29 32.20 157.03 32.17 156.70 32.00C156.49 31.89 156.20 31.65 156.06 31.48C155.92 31.30 155.47 30.69 155.04 30.13C153.86 28.54 152.82 27.66 151.00 26.72C150.25 26.33 149.58 26.07 149.10 25.96C148.07 25.74 146.12 25.50 145.34 25.50C144.61 25.50 142.95 25.73 142.02 25.96C141.19 26.17 139.07 27.26 138.05 27.99C136.56 29.08 134.80 31.01 134.00 32.45C133.28 33.75 133.09 34.20 132.74 35.55C132.39 36.87 132.37 37.04 132.37 38.45C132.37 39.88 132.39 40.03 132.78 41.58C133.13 42.92 133.30 43.39 133.77 44.27C134.08 44.86 134.56 45.63 134.83 45.99C135.56 46.96 136.83 48.22 137.80 48.94C138.67 49.59 140.61 50.60 141.38 50.80C143.13 51.26 145.16 51.39 146.90 51.16C148.58 50.94 149.09 50.79 150.42 50.17C151.56 49.63 152.67 48.91 153.50 48.17C154.13 47.60 155.35 46.25 155.78 45.62C156.04 45.25 156.30 45.02 156.65 44.85C157.09 44.64 157.31 44.60 158.37 44.58C159.86 44.56 160.00 44.63 160.00 45.45C160.00 45.88 159.94 46.07 159.60 46.58C159.39 46.92 159.13 47.34 159.04 47.52C158.81 47.97 157.87 49.22 157.17 49.99C156.19 51.08 154.39 52.44 153.20 52.99C151.05 53.97 150.01 54.27 147.45 54.65C146.21 54.83 144.11 54.83 143.05 54.64Z M192.05 54.64C188.91 54.07 186.72 53.02 184.82 51.17C184.06 50.42 183.25 49.38 182.74 48.50C182.54 48.14 182.26 47.67 182.14 47.44C181.83 46.90 181.03 45.01 180.80 44.25C180.69 43.92 180.51 43.18 180.38 42.60C180.19 41.69 180.16 41.26 180.16 39.45C180.16 37.47 180.18 37.26 180.48 35.82C180.80 34.32 181.76 31.47 182.20 30.75C182.30 30.59 182.53 30.16 182.71 29.80C183.57 28.07 185.61 25.84 187.17 24.92C187.44 24.76 187.84 24.51 188.06 24.37C188.63 23.99 190.90 23.02 191.99 22.69C193.84 22.12 195.49 21.93 197.15 22.10C199.42 22.32 201.45 22.82 202.89 23.51C203.46 23.78 203.94 24.00 203.96 24.00C203.97 24.00 204.00 23.90 204.02 23.79C204.05 23.59 204.10 23.62 204.70 24.05C206.03 25.03 207.66 26.92 207.85 27.73C207.91 27.96 207.89 28.00 207.71 28.00C207.52 28.00 207.51 28.04 207.57 28.27C207.62 28.43 207.65 28.86 207.64 29.25C207.64 29.76 207.58 30.06 207.43 30.36C207.13 30.92 206.55 31.46 205.90 31.78C205.44 32.01 205.22 32.05 204.55 32.05C203.88 32.05 203.65 32.00 203.12 31.76C202.77 31.60 202.38 31.34 202.25 31.18C201.84 30.70 201.12 29.28 200.95 28.65C200.69 27.62 200.60 27.37 200.17 26.51C199.69 25.54 199.14 24.94 198.32 24.50C197.47 24.04 196.77 23.87 195.75 23.87C194.20 23.87 192.96 24.17 191.49 24.90C190.08 25.59 188.75 26.76 187.87 28.06C187.24 28.99 186.35 31.14 186.16 32.21C185.69 34.79 185.69 37.96 186.17 40.65C186.39 41.90 187.20 43.93 187.91 45.01C188.66 46.14 189.78 47.31 190.84 48.07C191.74 48.71 193.17 49.39 194.14 49.64C195.94 50.11 198.52 50.11 200.19 49.64C201.15 49.37 202.92 48.46 203.65 47.86C204.03 47.55 204.93 46.68 205.63 45.92C206.34 45.17 207.10 44.43 207.32 44.27C207.75 43.99 208.28 43.92 208.48 44.12C208.77 44.41 208.59 44.79 207.27 46.76C203.60 52.26 201.37 53.94 196.80 54.65C195.61 54.84 193.12 54.83 192.05 54.64Z M40.30 54.02C40.05 53.90 39.91 53.74 39.81 53.45C39.68 53.07 39.69 53.00 40.05 52.00C40.25 51.42 40.58 50.39 40.77 49.70C40.95 49.01 41.24 48.07 41.40 47.60C41.56 47.13 41.83 46.19 41.99 45.50C42.16 44.81 42.39 44.01 42.50 43.71C42.62 43.41 42.84 42.60 43.00 41.90C43.16 41.21 43.40 40.33 43.55 39.95C43.69 39.56 43.92 38.78 44.05 38.20C44.18 37.62 44.45 36.67 44.64 36.08C44.84 35.49 45.06 34.70 45.15 34.33C45.24 33.96 45.48 33.00 45.70 32.20C46.22 30.30 46.63 27.93 46.58 27.16C46.54 26.70 46.49 26.53 46.31 26.39C45.94 26.09 45.55 26.15 45.10 26.57C44.67 26.98 44.31 27.47 42.57 30.05C41.93 30.99 41.24 31.92 41.02 32.13C40.55 32.59 40.22 32.60 40.08 32.18C40.00 31.95 40.06 31.73 40.44 30.91C41.01 29.67 42.01 27.87 42.65 26.95C44.01 24.99 46.84 22.51 48.48 21.84C49.21 21.54 50.02 21.52 50.47 21.80C50.91 22.06 51.47 22.84 51.65 23.44C51.82 24.01 51.84 25.26 51.70 26.54C51.57 27.65 50.58 31.77 50.18 32.84C50.02 33.29 49.80 34.09 49.70 34.62C49.59 35.16 49.39 35.93 49.25 36.32C48.92 37.21 48.95 37.74 49.35 38.26C49.61 38.59 49.62 38.67 49.58 39.33C49.54 39.92 49.44 40.25 49.01 41.17C48.73 41.79 48.50 42.32 48.50 42.36C48.50 42.39 48.28 42.92 48.01 43.54C47.74 44.15 47.47 44.83 47.40 45.05C47.33 45.27 47.09 45.92 46.85 46.50C46.62 47.08 46.33 47.86 46.20 48.25C46.08 48.64 45.82 49.34 45.64 49.82C45.45 50.30 45.21 51.04 45.09 51.47C44.83 52.45 44.24 53.65 43.87 53.96C43.60 54.19 43.52 54.20 42.12 54.20C40.92 54.20 40.59 54.17 40.30 54.02Z M12.36 54.00C11.64 53.78 11.38 53.22 11.40 51.96C11.41 51.46 11.41 42.94 11.41 33.02C11.40 15.07 11.40 15.00 11.20 15.00C11.00 15.00 11.00 14.93 11.00 11.52C11.00 8.11 11.00 8.03 11.22 7.60C11.40 7.26 11.57 7.09 11.93 6.91L12.42 6.67L20.98 6.69C25.70 6.70 29.93 6.75 30.40 6.80C30.87 6.85 31.48 6.96 31.75 7.04C32.92 7.36 34.54 7.99 34.93 8.27C35.16 8.44 35.53 8.67 35.75 8.78C36.28 9.04 37.61 10.16 38.16 10.78C38.88 11.60 39.57 12.83 39.74 13.60C39.83 13.98 39.90 14.45 39.90 14.64C39.90 14.94 39.86 15.00 39.69 15.00C39.48 15.00 39.47 15.03 39.54 15.93C39.68 17.91 39.80 21.58 39.82 24.30C39.84 26.89 39.82 27.26 39.62 28.35C39.37 29.68 39.04 30.49 38.35 31.45C37.35 32.86 36.48 33.50 34.62 34.20C32.79 34.89 32.09 34.99 27.44 35.25C24.66 35.40 24.33 35.47 24.03 36.02C23.86 36.33 23.85 36.88 23.80 44.80C23.75 52.64 23.74 53.28 23.58 53.53C23.23 54.06 23.33 54.05 17.80 54.07C14.97 54.08 12.52 54.05 12.36 54.00Z M50.13 37.34C50.05 37.13 50.26 36.70 50.45 36.70C50.62 36.70 50.65 37.02 50.50 37.31C50.37 37.54 50.22 37.56 50.13 37.34Z M90.87 36.31C91.63 35.96 91.68 35.52 91.11 34.17C90.51 32.73 90.01 31.72 89.66 31.27C89.49 31.04 89.27 30.72 89.17 30.57C88.77 29.94 87.47 28.60 86.68 28.00C86.23 27.65 85.29 27.07 84.60 26.72C83.51 26.16 83.15 26.03 81.80 25.72C80.40 25.39 80.11 25.36 78.80 25.36C77.50 25.36 77.19 25.40 75.79 25.73C74.37 26.05 74.10 26.15 72.92 26.78C72.21 27.16 71.43 27.62 71.20 27.81C70.29 28.53 69.25 29.58 68.60 30.45C67.53 31.87 66.20 34.66 66.20 35.48C66.20 35.86 66.56 36.25 67.04 36.39C67.21 36.44 72.40 36.48 78.90 36.49C90.03 36.50 90.47 36.49 90.87 36.31Z M51.00 35.41C51.00 34.71 51.14 34.27 51.51 33.80C51.66 33.61 51.88 33.11 52.00 32.70C52.30 31.70 53.96 28.34 54.76 27.12C56.35 24.69 57.64 23.19 58.75 22.44C59.87 21.68 60.66 21.53 61.47 21.89C61.97 22.12 62.75 22.82 62.98 23.24C63.19 23.66 63.26 25.57 63.11 26.89C62.97 28.03 62.81 28.58 62.21 29.83C61.48 31.35 60.18 32.50 59.34 32.37C58.70 32.26 58.12 31.84 57.84 31.27C57.58 30.77 57.58 30.73 57.64 29.45C57.71 28.25 57.70 28.12 57.52 27.90C57.13 27.42 56.15 27.80 55.62 28.65C55.48 28.87 55.13 29.41 54.84 29.85C54.55 30.29 54.22 30.85 54.10 31.10C53.97 31.35 53.77 31.67 53.65 31.82C53.52 31.97 53.30 32.40 53.15 32.78C53.00 33.16 52.71 33.66 52.51 33.88C52.26 34.15 52.08 34.48 51.97 34.90C51.79 35.52 51.44 36.00 51.15 36.00C51.03 36.00 51.00 35.88 51.00 35.41Z M26.14 27.30C26.93 27.05 27.66 26.44 28.00 25.76C28.19 25.35 28.20 25.16 28.20 21.17C28.20 17.88 28.17 16.92 28.06 16.67C27.89 16.26 26.98 15.43 26.43 15.18C26.08 15.03 25.81 15.00 24.83 15.02L23.66 15.05L23.46 15.40C23.26 15.74 23.25 15.91 23.22 21.20C23.20 26.41 23.20 26.66 23.38 26.96C23.49 27.12 23.73 27.34 23.91 27.44C24.34 27.65 25.18 27.60 26.14 27.30Z"/><circle cx="169.25" cy="37.25" r="6.70" fill="url(#esf)"/></symbol></svg>
+
+
+<!-- ============================================================
+     ⚠️ ANTES DE PUBLICAR: todo lo que aparece entre corchetes
+     [ así ] es un marcador de posición. Reemplázalo por tus
+     datos reales (precios, cifras, direcciones, teléfonos).
+     ============================================================ -->
+
+<!-- ---------- BARRA DE UTILIDAD ---------- -->
+<div class="utility">
+  <div class="wrap utility-inner">
+    <a href="#">Intranet</a>
+    <a href="#" class="hide-sm">Material</a>
+    <a href="#contacto" class="hide-sm">Contacto</a>
+    <span class="spacer"></span>
+    <a href="tel:+56900000000" class="tel">[+56 9 0000 0000]</a>
+  </div>
+</div>
+
+<!-- ---------- HEADER ---------- -->
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="#inicio" class="logo" aria-label="PREUC · C Preuniversitario, ir al inicio">
+      <svg class="logo-svg" role="img" aria-label="Preuc C, Preuniversitario"><use href="#marca"></use></svg>
+    </a>
+
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"></path>
+      </svg>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="#planes">Planes</a>
+      <a href="#metodo">Método</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#sedes">Sede</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#contacto" class="btn btn-primary">Matricúlate</a>
+    </nav>
+
+    <a href="#contacto" class="btn btn-primary btn-header">Matricúlate</a>
+  </div>
+</header>
+
+
+<!-- ============================================================
+     BLOQUE AZUL: portada, cifras y planes
+     ============================================================ -->
+<div class="blue-zone on-blue-zone">
+
+  <svg class="deco-dots" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="1.5"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="33"/></g><circle cx="50" cy="50" r="20" fill="#FFFFFF"/></svg>
+
+  <!-- ---------- PORTADA ---------- -->
+  <section class="hero wrap" id="inicio">
+    <div class="hero-grid">
+
+      <div>
+        <p class="eyebrow on-blue">Preuniversitario presencial · La Serena</p>
+
+        <h1 class="display">Asegura tu <em>cupo 2027</em></h1>
+
+        <p class="lead on-blue">
+          Preuniversitario presencial en La Serena, con grupos reducidos, atención
+          uno a uno, guías y videos explicativos para repasar cuando quieras, y
+          clases de acompañamiento.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-light">Reserva tu cupo</a>
+          <a href="#planes" class="btn btn-outline-light">Ver planes y precios</a>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           TARJETA DEL ENSAYO ABIERTO
+           ⚠️ Rellena [00], [Mes] y [00:00] cuando tengas la fecha.
+           Si todavía no hay ensayo agendado, borra este <aside>
+           completo y la portada vuelve sola a una columna.
+           ============================================================ -->
+      <aside class="event-card">
+        <p class="event-kicker">Ensayo abierto · Gratis</p>
+        <h2 class="event-title">Ven a rendir un Ensayo PAES M1</h2>
+
+        <div class="event-date">
+          <span class="event-day num">[00]</span>
+          <span class="event-month">[Mes]<br>2026</span>
+        </div>
+
+        <div class="event-rule"></div>
+
+        <div class="event-meta">
+          <p>Desde las <b>[00:00] hrs</b></p>
+          <p><b>[Presencial · Av. Ejemplo 000, La Serena]</b></p>
+          <p>Sin costo y con resultados comentados uno a uno</p>
+        </div>
+
+        <a href="#contacto" class="btn btn-primary">Inscribirme gratis</a>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ---------- CIFRAS ----------
+       ⚠️ Reemplaza por tus datos reales antes de publicar. -->
+  <section class="wrap">
+    <div class="stats">
+      <div>
+        <div class="stat-num num">[+000]</div>
+        <div class="stat-rule"></div>
+        <p class="stat-label">puntos de alza promedio entre el diagnóstico y la PAES</p>
+      </div>
+      <div>
+        <div class="stat-num num">[00]</div>
+        <div class="stat-rule"></div>
+        <p class="stat-label">alumnos máximo por sala</p>
+      </div>
+      <div>
+        <div class="stat-num num">[00]</div>
+        <div class="stat-rule"></div>
+        <p class="stat-label">ensayos oficiales durante el año</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- PLANES ---------- -->
+  <section class="plans wrap" id="planes">
+    <div class="section-head">
+      <p class="eyebrow on-blue">Planes</p>
+      <h2 class="h2">Elige el ritmo que te sirve</h2>
+      <p class="lead on-blue">Todos incluyen grupos reducidos, atención uno a uno, guías con videos explicativos y clases de acompañamiento.</p>
+    </div>
+
+    <!-- Cada curso va por separado y con su propio precio.
+         La clase "card--lenguaje" es la que pinta la tarjeta de rojo:
+         póntela a cualquier tarjeta de Lenguaje que agregues. -->
+
+    <p class="plans-group">Anuales · <b>marzo a noviembre 2027</b></p>
+
+    <div class="cards">
+
+      <article class="card card--lenguaje">
+        <p class="card-tag">Prueba obligatoria</p>
+        <h3>Lenguaje</h3>
+        <p class="card-price num">$[000.000] mensual</p>
+        <ul>
+          <li>Competencia Lectora, temario completo</li>
+          <li>Dos clases semanales de 90 minutos</li>
+          <li>Ensayo mensual con informe pregunta por pregunta</li>
+          <li>Guías con videos explicativos para repasar</li>
+        </ul>
+        <a href="#contacto" class="btn btn-outline-light">Consultar</a>
+      </article>
+
+      <article class="card">
+        <p class="card-tag">Prueba obligatoria</p>
+        <h3>Matemática M1</h3>
+        <p class="card-price num">$[000.000] mensual</p>
+        <ul>
+          <li>Matemática M1, temario completo</li>
+          <li>Dos clases semanales de 90 minutos</li>
+          <li>Ensayo mensual con informe pregunta por pregunta</li>
+          <li>Guías con videos explicativos para repasar</li>
+        </ul>
+        <a href="#contacto" class="btn btn-outline-light">Consultar</a>
+      </article>
+
+      <article class="card">
+        <p class="card-tag">Para carreras científicas</p>
+        <h3>Matemática M2</h3>
+        <p class="card-price num">$[000.000] mensual</p>
+        <ul>
+          <li>Matemática M2, temario completo</li>
+          <li>Dos clases semanales de 90 minutos</li>
+          <li>Ensayo mensual con informe pregunta por pregunta</li>
+          <li>Guías con videos explicativos para repasar</li>
+        </ul>
+        <a href="#contacto" class="btn btn-outline-light">Consultar</a>
+      </article>
+
+    </div>
+
+    <p class="plans-group">Intensivos de invierno · <b>abril a junio 2027</b> · PAES de Invierno, Admisión 2028</p>
+
+    <div class="cards">
+
+      <article class="card card--lenguaje">
+        <p class="card-tag">10 semanas</p>
+        <h3>Intensivo Lenguaje</h3>
+        <p class="card-price num">$[000.000] total</p>
+        <ul>
+          <li>Competencia Lectora en bloque</li>
+          <li>Tres sesiones semanales</li>
+          <li>Simulacro completo antes de la prueba</li>
+          <li>Repaso dirigido a lo que falta por consolidar</li>
+        </ul>
+        <a href="#contacto" class="btn btn-outline-light">Consultar</a>
+      </article>
+
+      <article class="card">
+        <p class="card-tag">10 semanas</p>
+        <h3>Intensivo Matemática M1</h3>
+        <p class="card-price num">$[000.000] total</p>
+        <ul>
+          <li>Matemática M1 en bloque</li>
+          <li>Tres sesiones semanales</li>
+          <li>Simulacro completo antes de la prueba</li>
+          <li>Repaso dirigido a lo que falta por consolidar</li>
+        </ul>
+        <a href="#contacto" class="btn btn-outline-light">Consultar</a>
+      </article>
+
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================================================
+     ZONA BLANCA
+     ============================================================ -->
+
+<!-- ---------- ESCALA PAES ---------- -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">La meta</p>
+      <h2 class="h2">Dónde queremos dejarte</h2>
+    </div>
+
+    <!-- Gráfico a escala real: la PAES va de 100 a 1000 puntos,
+         así que 400 puntos = (400-100)/900 = 33,3% del ancho. -->
+    <div class="scale-card">
+      <p class="eyebrow" style="margin-bottom:18px">Escala PAES</p>
+      <div class="scale-track"><div class="scale-zone"></div></div>
+      <div class="scale-ticks">
+        <span class="tick num" style="left:0%">100</span>
+        <span class="tick num" style="left:33.3%">400</span>
+        <span class="tick num" style="left:66.7%">700</span>
+        <span class="tick num" style="left:100%">1000</span>
+      </div>
+      <p class="scale-note">
+        La PAES se puntúa de 100 a 1000. Trabajamos para llevarte al tramo
+        <b>sobre 700</b>, donde se mueven los puntajes de corte de las carreras
+        más demandadas.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- MÉTODO ---------- -->
+<section class="section alt" id="metodo">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Método</p>
+      <h2 class="h2">Cuatro etapas, de marzo a diciembre</h2>
+      <p class="lead">No empezamos enseñando: empezamos midiendo dónde estás parado.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <p class="step-n num">ETAPA 01</p>
+        <h3>Diagnóstico</h3>
+        <p>Rindes un ensayo completo sin costo. De ahí sale tu puntaje base y el mapa de lo que hay que reforzar.</p>
+      </div>
+      <div class="step">
+        <p class="step-n num">ETAPA 02</p>
+        <h3>Plan personal</h3>
+        <p>Armamos tu ruta de contenidos según los ejes donde perdiste más puntos, no según un temario genérico.</p>
+      </div>
+      <div class="step">
+        <p class="step-n num">ETAPA 03</p>
+        <h3>Ensayos mensuales</h3>
+        <p>Cada mes mides avance real. Te entregamos el detalle pregunta por pregunta, no solo el puntaje final.</p>
+      </div>
+      <div class="step">
+        <p class="step-n num">ETAPA 04</p>
+        <h3>Recta final</h3>
+        <p>Simulacro en condiciones de prueba real y repaso dirigido a lo que todavía no está consolidado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- HORARIOS ---------- -->
+<section class="section" id="horarios">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Horarios</p>
+      <h2 class="h2">Bloques pensados para después del colegio</h2>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Curso</th>
+            <th scope="col">Días</th>
+            <th scope="col">Horario</th>
+          </tr>
+        </thead>
+        <!-- ⚠️ Estos días y horas vienen del archivo de ejemplo.
+             Reemplázalos por los reales antes de publicar. -->
+        <tbody>
+          <tr>
+            <td>Anual · Lenguaje</td>
+            <td>Lunes y miércoles</td>
+            <td class="when">18:30 – 20:00</td>
+          </tr>
+          <tr>
+            <td>Anual · Matemática M1</td>
+            <td>Martes y jueves</td>
+            <td class="when">18:30 – 20:00</td>
+          </tr>
+          <tr>
+            <td>Anual · Matemática M2</td>
+            <td>Miércoles y viernes</td>
+            <td class="when">18:30 – 20:00</td>
+          </tr>
+          <tr>
+            <td>Intensivo de Invierno</td>
+            <td>Lunes, miércoles y viernes</td>
+            <td class="when">19:00 – 21:00</td>
+          </tr>
+          <tr>
+            <td>Taller de ensayos</td>
+            <td>Sábado</td>
+            <td class="when">10:00 – 13:00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- SEDES ---------- -->
+<section class="section alt" id="sedes">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Sede</p>
+      <h2 class="h2">Dónde estamos</h2>
+    </div>
+
+    <div class="venues">
+      <!-- Si algún día abren una segunda sede, copia este bloque .venue
+           completo y cambia los textos: la grilla se reordena sola. -->
+      <div class="venue">
+        <h3>Edificio Studioffice Colón</h3>
+        <p>Oficina 322<br>[Calle y número], La Serena</p>
+      </div>
+      <div class="venue">
+        <h3>Atención</h3>
+        <p>Lunes a viernes, 15:00 – 21:00<br>Sábado, 10:00 – 14:00</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- CONTACTO ---------- -->
+<section class="section" id="contacto">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Contacto</p>
+      <h2 class="h2">Agenda tu diagnóstico</h2>
+      <p class="lead">Déjanos tus datos y te contactamos para coordinar día y hora. El ensayo de diagnóstico no tiene costo.</p>
+    </div>
+
+    <div class="contact-grid">
+      <form id="form-contacto">
+        <div>
+          <label for="nombre">Nombre del estudiante</label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">Correo de contacto</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" autocomplete="tel">
+        </div>
+        <div>
+          <label for="curso">Curso que cursa este año</label>
+          <select id="curso" name="curso">
+            <option>3° medio</option>
+            <option>4° medio</option>
+            <option>Egresado</option>
+          </select>
+        </div>
+        <div>
+          <label for="mensaje">¿Algo que debamos saber?</label>
+          <textarea id="mensaje" name="mensaje" maxlength="800"></textarea>
+        </div>
+
+        <!-- Campo trampa: las personas no lo ven, los robots de spam lo rellenan. -->
+        <div class="trampa" aria-hidden="true">
+          <label for="apellido2">No rellenar</label>
+          <input type="text" id="apellido2" name="apellido2" tabindex="-1" autocomplete="off">
+        </div>
+
+        <!-- ⚠️ Obligatorio desde el 1 de diciembre de 2026 (Ley 21.719). -->
+        <div class="consent">
+          <input type="checkbox" id="consentimiento" name="consentimiento" required>
+          <label for="consentimiento">Autorizo a PREUC · C a usar estos datos para contactarme por la matrícula y el diagnóstico. Si el estudiante es menor de edad, declaro ser su apoderado o contar con su autorización. <a href="#privacidad">Cómo tratamos tus datos</a></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-enviar">Enviar solicitud</button>
+
+        <p class="form-note" id="form-aviso" role="status" hidden></p>
+
+        <details class="privacidad" id="privacidad">
+          <summary>Cómo tratamos tus datos</summary>
+          <p><b>Quién es responsable.</b> PREUC · C, [razón social y RUT], Edificio Studioffice Colón, oficina 322, La Serena. Contacto: [contacto@preuc.cl].</p>
+          <p><b>Para qué usamos los datos.</b> Solo para responderte y coordinar tu matrícula o tu ensayo de diagnóstico. No los vendemos ni los entregamos a terceros.</p>
+          <p><b>Cuánto los guardamos.</b> [12] meses desde el último contacto, salvo que te matricules.</p>
+          <p><b>Tus derechos.</b> Puedes pedirnos acceder a tus datos, corregirlos, eliminarlos, oponerte a su uso o llevártelos a otro servicio. Escríbenos a [contacto@preuc.cl].</p>
+          <p><b>Menores de edad.</b> Si el estudiante es menor de 18 años, los datos los entrega su apoderado o se cuenta con su autorización.</p>
+        </details>
+      </form>
+
+      <div class="info-block">
+        <div class="info-item">
+          <h3>Dirección</h3>
+          <p class="big">[Av. Ejemplo 000, oficina 00]</p>
+          <p>La Serena</p>
+        </div>
+        <div class="info-item">
+          <h3>Teléfono</h3>
+          <p class="big num">[+56 9 0000 0000]</p>
+        </div>
+        <div class="info-item">
+          <h3>Correo</h3>
+          <p class="big">[contacto@tudominio.cl]</p>
+        </div>
+        <div class="info-item">
+          <h3>Atención</h3>
+          <p>Lunes a viernes, 15:00 – 21:00<br>Sábado, 10:00 – 14:00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- LLAMADO FINAL ---------- -->
+<section class="cta">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 class="h2">El diagnóstico es gratis. La decisión es tuya.</h2>
+      <p>Treinta minutos para saber exactamente dónde estás parado antes de la PAES.</p>
+    </div>
+    <a href="#contacto" class="btn btn-light">Agenda tu diagnóstico</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a href="#inicio" class="logo logo--light" aria-label="PREUC · C Preuniversitario, ir al inicio">
+      <svg class="logo-svg" role="img" aria-label="Preuc C, Preuniversitario"><use href="#marca"></use></svg>
+    </a>
+    <span>© 2026 PREUC · C — Preparación PAES · La Serena</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   COMPORTAMIENTO
+   ============================================================ */
+
+/* --- Menú en celular --- */
+const menuBtn = document.getElementById('menu-btn');
+const nav = document.getElementById('nav');
+
+menuBtn.addEventListener('click', function () {
+  const abierto = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+  menuBtn.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+});
+
+/* Al tocar un enlace del menú, se cierra solo. */
+nav.addEventListener('click', function (evento) {
+  if (evento.target.tagName === 'A') {
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+});
+
+</script>
+
+
+<!-- ============================================================
+     EL FORMULARIO GUARDA EN FIRESTORE
+
+     Este bloque necesita DOS cosas tuyas para funcionar:
+
+     1. La configuración de tu proyecto, abajo.
+     2. Las reglas de seguridad en la consola de Firebase.
+        Sin las reglas, Firebase rechaza los envíos.
+
+     Ojo: esto NO funciona si abres el archivo con doble clic
+     (dirección file://). Tiene que estar servido — con Live Server
+     mientras desarrollas, o ya publicado en Firebase.
+     ============================================================ -->
+<script type="module">
+
+/* ⚠️ PASO 1 — Reemplaza esto por la configuración de tu proyecto.
+   La encuentras en console.firebase.google.com → tu proyecto →
+   ⚙️ Configuración del proyecto → "Tus apps" → ícono  </>
+
+   Estos valores son públicos a propósito: NO son una contraseña y
+   no pasa nada con que se vean en el código. Lo que protege tu
+   información son las reglas de Firestore, no esconder la llave. */
+const firebaseConfig = {
+  apiKey:            "PEGA_AQUI_TU_API_KEY",
+  authDomain:        "TU-PROYECTO.firebaseapp.com",
+  projectId:         "TU-PROYECTO",
+  storageBucket:     "TU-PROYECTO.firebasestorage.app",
+  messagingSenderId: "000000000000",
+  appId:             "1:000000000000:web:0000000000000000000000"
+};
+
+const form  = document.getElementById('form-contacto');
+const aviso = document.getElementById('form-aviso');
+const boton = document.getElementById('btn-enviar');
+let guardar = null;          // lo rellena la carga de Firebase, más abajo
+
+const ERROR = 'No pudimos enviar tu solicitud. Escríbenos a [contacto@preuc.cl] o llámanos al [+56 9 0000 0000].';
+
+function mostrar(texto, estado) {
+  aviso.textContent = texto;
+  aviso.dataset.estado = estado;
+  aviso.hidden = false;
+}
+
+/* El formulario responde siempre, cargue Firebase o no. */
+form.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+
+  // Si el campo trampa trae algo, es un robot: cortamos en silencio.
+  if (form.apellido2.value) return;
+
+  if (!guardar) { mostrar(ERROR, 'error'); return; }
+
+  boton.disabled = true;
+  mostrar('Enviando…', 'espera');
+
+  try {
+    await guardar({
+      nombre:         form.nombre.value.trim(),
+      email:          form.email.value.trim(),
+      telefono:       form.telefono.value.trim(),
+      curso:          form.curso.value,
+      mensaje:        form.mensaje.value.trim(),
+      consentimiento: form.consentimiento.checked
+    });
+    mostrar('Listo. Te contactamos dentro de las próximas 24 horas.', 'ok');
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    mostrar(ERROR, 'error');
+  } finally {
+    boton.disabled = false;
+  }
+});
+
+/* Firebase se carga aparte, para que una falla aquí no deje el
+   formulario mudo: si no carga, el visitante igual recibe un aviso
+   con el teléfono y el correo. */
+try {
+  const { initializeApp } =
+    await import('https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js');
+  const { getFirestore, collection, addDoc, serverTimestamp } =
+    await import('https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js');
+
+  const db = getFirestore(initializeApp(firebaseConfig));
+  guardar = (datos) =>
+    addDoc(collection(db, 'contactos'), { ...datos, creado: serverTimestamp() });
+} catch (error) {
+  console.warn('Firebase no se cargó; el formulario avisará al visitante.', error);
+}
+</script>
+
+
+</body></html>

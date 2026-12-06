@@ -1,0 +1,21 @@
+# Dependencias locales
+node_modules/
+
+# Cachés y archivos temporales de Firebase
+.firebase/
+firebase-debug.log*
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos temporales y de sistema
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Cachés locales
+.vite/
+.cache/

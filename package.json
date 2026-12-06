@@ -1,0 +1,20 @@
+{
+  "name": "preuc-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "preview": "vite preview --host",
+    "deploy": "firebase deploy --only hosting",
+    "firebase:login": "firebase login",
+    "firebase:init": "firebase init hosting"
+  },
+  "devDependencies": {
+    "firebase-tools": "^14.27.0",
+    "vite": "^7.2.4"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0"
+  }
+}
