@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>PREUC · C — Preuniversitario PAES en La Serena</title>
-<meta name="description" content="Preuniversitario presencial en La Serena. Preparación PAES con grupos reducidos, atención uno a uno, guías y videos explicativos, y clases de acompañamiento.">
+<meta name="description" content="Preuniversitario presencial en La Serena. Preparación PAES con grupos reducidos, atención uno a uno y clases de acompañamiento.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,6 +210,98 @@ img, svg { display: block; }
   .nav .btn { display: inline-flex; margin-top: 16px; }
 }
 
+/* ---------- SLIDER INSTITUCIONAL ---------- */
+.institutional-slider {
+  position: relative;
+  isolation: isolate;
+  height: clamp(360px, 46vw, 590px);
+  overflow: hidden;
+  background: var(--navy-950);
+  color: #FFFFFF;
+}
+.institutional-slider::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7,11,69,0.88) 0%, rgba(7,11,69,0.62) 48%, rgba(7,11,69,0.2) 100%),
+              linear-gradient(0deg, rgba(7,11,69,0.58), transparent 38%);
+  pointer-events: none;
+}
+.institutional-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.institutional-slide.is-active { opacity: 1; }
+.institutional-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.institutional-content {
+  position: relative;
+  z-index: 2;
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 72px 96px;
+}
+.institutional-content .logo { margin-bottom: 28px; }
+.institutional-content .logo-svg { height: clamp(54px, 8vw, 82px); }
+.institutional-title {
+  max-width: 16ch;
+  font-size: clamp(34px, 5.4vw, 66px);
+  font-weight: 800;
+  letter-spacing: -0.042em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.slider-controls {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.slider-arrow {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.62);
+  border-radius: 50%;
+  background: rgba(7,11,69,0.42);
+  color: #FFFFFF;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.slider-arrow svg { width: 20px; height: 20px; }
+.slider-dots { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
+.slider-dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid #FFFFFF;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.slider-dot[aria-current="true"] { background: #FFFFFF; }
+@media (max-width: 520px) {
+  .institutional-slider { height: 390px; }
+  .institutional-content { padding-bottom: 104px; }
+  .institutional-content .logo { margin-bottom: 22px; }
+  .slider-controls { bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .institutional-slide { transition: none; }
+}
+
 /* ---------- BOTONES ---------- */
 .btn {
   display: inline-flex;
@@ -333,7 +425,7 @@ select:focus-visible, textarea:focus-visible {
   color: var(--navy-900);
 }
 .event-month {
-  font-size: 16px;
+  font-size: clamp(20px, 2.8vw, 26px);
   font-weight: 800;
   line-height: 1.3;
   text-transform: uppercase;
@@ -390,11 +482,19 @@ select:focus-visible, textarea:focus-visible {
 }
 .card h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
 .card-price {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: clamp(25px, 2.5vw, 31px);
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
+  color: #FFFFFF;
+  line-height: 1.15;
+  margin: 10px 0 4px;
+}
+.card-price-note {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   color: var(--on-blue-muted);
-  margin: 8px 0 22px;
+  margin-bottom: 22px;
 }
 .card ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 11px; font-size: 15.5px; }
 .card li { position: relative; padding-left: 24px; color: var(--on-blue-muted); line-height: 1.5; }
@@ -410,7 +510,8 @@ select:focus-visible, textarea:focus-visible {
 .card.featured { background: #FFFFFF; border-color: #FFFFFF; }
 .card.featured h3 { color: var(--navy-900); }
 .card.featured .card-tag { color: var(--blue); }
-.card.featured .card-price { color: var(--muted); }
+.card.featured .card-price { color: var(--navy-900); }
+.card.featured .card-price-note { color: var(--muted); }
 .card.featured li { color: var(--muted); }
 .card.featured li::before { background: var(--blue); }
 
@@ -440,6 +541,15 @@ select:focus-visible, textarea:focus-visible {
 }
 .plans-group b { color: #FFFFFF; font-weight: 800; }
 .cards + .plans-group { margin-top: 46px; }
+.combination-heading {
+  margin: 0 0 10px;
+  font-size: clamp(27px, 3.6vw, 38px);
+}
+.combination-description { margin-bottom: 24px; }
+.cards--combinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) {
+  .cards--combinations { grid-template-columns: 1fr; }
+}
 
 /* ---------- FORMULARIO ---------- */
 .consent { display: flex; gap: 11px; align-items: flex-start; }
@@ -597,7 +707,7 @@ footer a:hover { color: #FFFFFF; }
     <a href="#" class="hide-sm">Material</a>
     <a href="#contacto" class="hide-sm">Contacto</a>
     <span class="spacer"></span>
-    <a href="tel:+56900000000" class="tel">[+56 9 0000 0000]</a>
+    <a href="tel:+56900000000" class="tel">+56 9 9350 5968</a>
   </div>
 </div>
 
@@ -627,6 +737,43 @@ footer a:hover { color: #FFFFFF; }
   </div>
 </header>
 
+<!-- ---------- SLIDER INSTITUCIONAL ----------
+     Para reemplazar una ilustración, actualiza su ruta por la foto
+     correspondiente en public/assets/hero-slider/. Para sumar una,
+     agrega una diapositiva, su indicador y actualiza las etiquetas
+     "n de total" de las diapositivas existentes. -->
+<section class="institutional-slider" aria-label="PREUC · C: trayectoria y resultados" aria-roledescription="carrusel">
+  <div class="institutional-slide is-active" data-slide aria-hidden="false" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
+    <img src="assets/hero-slider/estudiante-01.svg" alt="" fetchpriority="high">
+  </div>
+  <div class="institutional-slide" data-slide aria-hidden="true" role="group" aria-roledescription="diapositiva" aria-label="2 de 3">
+    <img src="assets/hero-slider/estudiante-02.svg" alt="" loading="lazy">
+  </div>
+  <div class="institutional-slide" data-slide aria-hidden="true" role="group" aria-roledescription="diapositiva" aria-label="3 de 3">
+    <img src="assets/hero-slider/estudiante-03.svg" alt="" loading="lazy">
+  </div>
+
+  <div class="wrap institutional-content">
+    <a href="#inicio" class="logo logo--light" aria-label="PREUC · C Preuniversitario">
+      <svg class="logo-svg" role="img" aria-label="Preuc C, Preuniversitario"><use href="#marca"></use></svg>
+    </a>
+    <h2 class="institutional-title">Más de 35 años impulsando buenos resultados</h2>
+  </div>
+
+  <div class="wrap slider-controls">
+    <button class="slider-arrow" type="button" data-slider-prev aria-label="Mostrar diapositiva anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+    </button>
+    <div class="slider-dots" aria-label="Seleccionar diapositiva">
+      <button class="slider-dot" type="button" data-slider-dot aria-label="Mostrar diapositiva 1" aria-current="true"></button>
+      <button class="slider-dot" type="button" data-slider-dot aria-label="Mostrar diapositiva 2" aria-current="false"></button>
+      <button class="slider-dot" type="button" data-slider-dot aria-label="Mostrar diapositiva 3" aria-current="false"></button>
+    </div>
+    <button class="slider-arrow" type="button" data-slider-next aria-label="Mostrar diapositiva siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </button>
+  </div>
+</section>
 
 <!-- ============================================================
      BLOQUE AZUL: portada, cifras y planes
@@ -646,8 +793,7 @@ footer a:hover { color: #FFFFFF; }
 
         <p class="lead on-blue">
           Preuniversitario presencial en La Serena, con grupos reducidos, atención
-          uno a uno, guías y videos explicativos para repasar cuando quieras, y
-          clases de acompañamiento.
+          uno a uno y clases de acompañamiento.
         </p>
 
         <div class="hero-actions">
@@ -656,26 +802,18 @@ footer a:hover { color: #FFFFFF; }
         </div>
       </div>
 
-      <!-- ============================================================
-           TARJETA DEL ENSAYO ABIERTO
-           ⚠️ Rellena [00], [Mes] y [00:00] cuando tengas la fecha.
-           Si todavía no hay ensayo agendado, borra este <aside>
-           completo y la portada vuelve sola a una columna.
-           ============================================================ -->
+      <!-- ---------- TARJETA DEL ENSAYO ABIERTO ---------- -->
       <aside class="event-card">
         <p class="event-kicker">Ensayo abierto · Gratis</p>
-        <h2 class="event-title">Ven a rendir un Ensayo PAES M1</h2>
+        <h2 class="event-title">Ven a rendir un Ensayo PAES L + M1</h2>
 
         <div class="event-date">
-          <span class="event-day num">[00]</span>
-          <span class="event-month">[Mes]<br>2026</span>
+          <span class="event-month">MARZO<br>2027</span>
         </div>
 
         <div class="event-rule"></div>
 
         <div class="event-meta">
-          <p>Desde las <b>[00:00] hrs</b></p>
-          <p><b>[Presencial · Av. Ejemplo 000, La Serena]</b></p>
           <p>Sin costo y con resultados comentados uno a uno</p>
         </div>
 
@@ -685,22 +823,21 @@ footer a:hover { color: #FFFFFF; }
     </div>
   </section>
 
-  <!-- ---------- CIFRAS ----------
-       ⚠️ Reemplaza por tus datos reales antes de publicar. -->
+  <!-- ---------- CIFRAS ---------- -->
   <section class="wrap">
     <div class="stats">
       <div>
-        <div class="stat-num num">[+000]</div>
+        <div class="stat-num num">213</div>
         <div class="stat-rule"></div>
         <p class="stat-label">puntos de alza promedio entre el diagnóstico y la PAES</p>
       </div>
       <div>
-        <div class="stat-num num">[00]</div>
+        <div class="stat-num num">12</div>
         <div class="stat-rule"></div>
         <p class="stat-label">alumnos máximo por sala</p>
       </div>
       <div>
-        <div class="stat-num num">[00]</div>
+        <div class="stat-num num">8</div>
         <div class="stat-rule"></div>
         <p class="stat-label">ensayos oficiales durante el año</p>
       </div>
@@ -711,8 +848,8 @@ footer a:hover { color: #FFFFFF; }
   <section class="plans wrap" id="planes">
     <div class="section-head">
       <p class="eyebrow on-blue">Planes</p>
-      <h2 class="h2">Elige el ritmo que te sirve</h2>
-      <p class="lead on-blue">Todos incluyen grupos reducidos, atención uno a uno, guías con videos explicativos y clases de acompañamiento.</p>
+      <h2 class="h2">Elige el o los cursos que quieres preparar.</h2>
+      <p class="lead on-blue">Todos los cursos ofrecen grupos reducidos, atención uno a uno y clases de acompañamiento.</p>
     </div>
 
     <!-- Cada curso va por separado y con su propio precio.
@@ -724,22 +861,23 @@ footer a:hover { color: #FFFFFF; }
     <div class="cards">
 
       <article class="card card--lenguaje">
-        <p class="card-tag">Prueba obligatoria</p>
+        <p class="card-tag">Anual · marzo a noviembre 2027</p>
         <h3>Lenguaje</h3>
-        <p class="card-price num">$[000.000] mensual</p>
+        <p class="card-price num">$700.000</p>
+        <p class="card-price-note">VALOR ANUAL · PAGO AL CONTADO</p>
         <ul>
           <li>Competencia Lectora, temario completo</li>
-          <li>Dos clases semanales de 90 minutos</li>
+          <li>Dos clases semanales de 80 minutos</li>
           <li>Ensayo mensual con informe pregunta por pregunta</li>
-          <li>Guías con videos explicativos para repasar</li>
         </ul>
         <a href="#contacto" class="btn btn-outline-light">Consultar</a>
       </article>
 
       <article class="card">
-        <p class="card-tag">Prueba obligatoria</p>
+        <p class="card-tag">Anual · marzo a noviembre 2027</p>
         <h3>Matemática M1</h3>
-        <p class="card-price num">$[000.000] mensual</p>
+        <p class="card-price num">$550.000</p>
+        <p class="card-price-note">VALOR ANUAL · PAGO AL CONTADO</p>
         <ul>
           <li>Matemática M1, temario completo</li>
           <li>Dos clases semanales de 90 minutos</li>
@@ -750,9 +888,10 @@ footer a:hover { color: #FFFFFF; }
       </article>
 
       <article class="card">
-        <p class="card-tag">Para carreras científicas</p>
+        <p class="card-tag">Anual · marzo a noviembre 2027</p>
         <h3>Matemática M2</h3>
-        <p class="card-price num">$[000.000] mensual</p>
+        <p class="card-price num">$550.000</p>
+        <p class="card-price-note">VALOR ANUAL · PAGO AL CONTADO</p>
         <ul>
           <li>Matemática M2, temario completo</li>
           <li>Dos clases semanales de 90 minutos</li>
@@ -764,32 +903,76 @@ footer a:hover { color: #FFFFFF; }
 
     </div>
 
-    <p class="plans-group">Intensivos de invierno · <b>abril a junio 2027</b> · PAES de Invierno, Admisión 2028</p>
+    <div class="section-head">
+      <p class="plans-group">  Combinaciones anuales · <b>marzo a noviembre 2027</b></p>
+      <h3 class="h2 combination-heading">Elige la combinación que quieras.</h3>
+      <p class="lead on-blue combination-description">Elige la combinación de asignaturas que mejor se adapte a tus objetivos</p>
+    </div>
 
-    <div class="cards">
+    <div class="cards cards--combinations">
 
       <article class="card card--lenguaje">
-        <p class="card-tag">10 semanas</p>
-        <h3>Intensivo Lenguaje</h3>
-        <p class="card-price num">$[000.000] total</p>
+        <p class="card-tag">Lenguaje + Matemática M1</p>
+        <h3>Lenguaje + Matemática M1</h3>
+        <p class="card-price num">$1.250.000</p>
+        <p class="card-price-note">VALOR ANUAL · PAGO AL CONTADO</p>
         <ul>
-          <li>Competencia Lectora en bloque</li>
-          <li>Tres sesiones semanales</li>
-          <li>Simulacro completo antes de la prueba</li>
-          <li>Repaso dirigido a lo que falta por consolidar</li>
+          <li>Competencia Lectora, temario completo</li>
+          <li>Matemática M1, temario completo</li>
+          <li>Dos clases semanales de 80 minutos para Lenguaje</li>
+          <li>Dos clases semanales de 90 minutos para Matemática M1</li>
+          <li>Ensayo mensual con informe pregunta por pregunta</li>
+          <li>Guías con videos explicativos para repasar Matemática M1</li>
+        </ul>
+        <a href="#contacto" class="btn btn-outline-light">Consultar</a>
+      </article>
+
+      <article class="card card--lenguaje">
+        <p class="card-tag">Lenguaje + Matemática M2</p>
+        <h3>Lenguaje + Matemática M2</h3>
+        <p class="card-price num">$1.250.000</p>
+        <p class="card-price-note">VALOR ANUAL · PAGO AL CONTADO</p>
+        <ul>
+          <li>Competencia Lectora, temario completo</li>
+          <li>Matemática M2, temario completo</li>
+          <li>Dos clases semanales de 80 minutos para Lenguaje</li>
+          <li>Dos clases semanales de 90 minutos para Matemática M2</li>
+          <li>Ensayo mensual con informe pregunta por pregunta</li>
+          <li>Guías con videos explicativos para repasar Matemática M2</li>
+        </ul>
+        <a href="#contacto" class="btn btn-outline-light">Consultar</a>
+      </article>
+
+      <article class="card card--lenguaje">
+        <p class="card-tag">Lenguaje + Matemática M1 + Matemática M2</p>
+        <h3>Lenguaje + Matemática M1 + Matemática M2</h3>
+        <p class="card-price num">$1.800.000</p>
+        <p class="card-price-note">VALOR ANUAL · PAGO AL CONTADO</p>
+        <ul>
+          <li>Competencia Lectora, temario completo</li>
+          <li>Matemática M1, temario completo</li>
+          <li>Matemática M2, temario completo</li>
+          <li>Dos clases semanales de 80 minutos para Lenguaje</li>
+          <li>Dos clases semanales de 90 minutos para Matemática M1</li>
+          <li>Dos clases semanales de 90 minutos para Matemática M2</li>
+          <li>Ensayo mensual con informe pregunta por pregunta</li>
+          <li>Guías con videos explicativos para repasar Matemática M1 y M2</li>
         </ul>
         <a href="#contacto" class="btn btn-outline-light">Consultar</a>
       </article>
 
       <article class="card">
-        <p class="card-tag">10 semanas</p>
-        <h3>Intensivo Matemática M1</h3>
-        <p class="card-price num">$[000.000] total</p>
+        <p class="card-tag">Matemática M1 + Matemática M2</p>
+        <h3>Matemática M1 + Matemática M2</h3>
+        <p class="card-price num">$1.100.000</p>
+        <p class="card-price-note">VALOR ANUAL · PAGO AL CONTADO</p>
         <ul>
-          <li>Matemática M1 en bloque</li>
-          <li>Tres sesiones semanales</li>
-          <li>Simulacro completo antes de la prueba</li>
-          <li>Repaso dirigido a lo que falta por consolidar</li>
+          <li>Matemática M1, temario completo</li>
+          <li>Matemática M2, temario completo</li>
+          <li>Dos clases semanales de 90 minutos para Matemática M1</li>
+          <li>Dos clases semanales de 90 minutos para Matemática M2</li>
+          <li>Ensayo mensual con informe pregunta por pregunta</li>
+          <li>Guías con videos explicativos para repasar ambas asignaturas</li>
         </ul>
         <a href="#contacto" class="btn btn-outline-light">Consultar</a>
       </article>
@@ -870,7 +1053,7 @@ footer a:hover { color: #FFFFFF; }
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Horarios</p>
-      <h2 class="h2">Bloques pensados para después del colegio</h2>
+      <h2 class="h2">Bloques pensados para egresados y después del colegio</h2>
     </div>
 
     <div class="table-scroll">
@@ -928,11 +1111,11 @@ footer a:hover { color: #FFFFFF; }
       <!-- Si algún día abren una segunda sede, copia este bloque .venue
            completo y cambia los textos: la grilla se reordena sola. -->
       <div class="venue">
-        <h3>Edificio Studioffice Colón</h3>
-        <p>Oficina 322<br>[Calle y número], La Serena</p>
+        <h3>Edificio Studio Office Colón</h3>
+        <p>Oficina 322<br>Colón 352, La Serena</p>
       </div>
       <div class="venue">
-        <h3>Atención</h3>
+        <h3>Atención (SOLO WHATSAPP)</h3>
         <p>Lunes a viernes, 15:00 – 21:00<br>Sábado, 10:00 – 14:00</p>
       </div>
     </div>
@@ -1004,19 +1187,19 @@ footer a:hover { color: #FFFFFF; }
       <div class="info-block">
         <div class="info-item">
           <h3>Dirección</h3>
-          <p class="big">[Av. Ejemplo 000, oficina 00]</p>
+          <p class="big">Colón 352 - Oficina 322</p>
           <p>La Serena</p>
         </div>
         <div class="info-item">
           <h3>Teléfono</h3>
-          <p class="big num">[+56 9 0000 0000]</p>
+          <p class="big num">+56 9 9350 5968</p>
         </div>
         <div class="info-item">
           <h3>Correo</h3>
-          <p class="big">[contacto@tudominio.cl]</p>
+          <p class="big">ivan.espinoza@preuc.cl</p>
         </div>
         <div class="info-item">
-          <h3>Atención</h3>
+          <h3>Atención (Solo Whatsapp)</h3>
           <p>Lunes a viernes, 15:00 – 21:00<br>Sábado, 10:00 – 14:00</p>
         </div>
       </div>
@@ -1066,6 +1249,75 @@ nav.addEventListener('click', function (evento) {
     menuBtn.setAttribute('aria-expanded', 'false');
   }
 });
+
+/* --- Slider institucional --- */
+(function () {
+  const slider = document.querySelector('.institutional-slider');
+  if (!slider) return;
+
+  const slides = Array.from(slider.querySelectorAll('[data-slide]'));
+  const dots = Array.from(slider.querySelectorAll('[data-slider-dot]'));
+  const previous = slider.querySelector('[data-slider-prev]');
+  const next = slider.querySelector('[data-slider-next]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeIndex = 0;
+  let timer = null;
+
+  function showSlide(index) {
+    activeIndex = (index + slides.length) % slides.length;
+    slides.forEach(function (slide, position) {
+      const active = position === activeIndex;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+    });
+    dots.forEach(function (dot, position) {
+      dot.setAttribute('aria-current', position === activeIndex ? 'true' : 'false');
+    });
+  }
+
+  function stopAutoplay() {
+    if (timer !== null) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function startAutoplay() {
+    if (timer !== null || slides.length < 2 || reducedMotion.matches || document.hidden) return;
+    timer = window.setInterval(function () {
+      showSlide(activeIndex + 1);
+    }, 6000);
+  }
+
+  function goToSlide(index) {
+    showSlide(index);
+    stopAutoplay();
+    startAutoplay();
+  }
+
+  previous.addEventListener('click', function () { goToSlide(activeIndex - 1); });
+  next.addEventListener('click', function () { goToSlide(activeIndex + 1); });
+  dots.forEach(function (dot, index) {
+    dot.addEventListener('click', function () { goToSlide(index); });
+  });
+
+  slider.addEventListener('mouseenter', stopAutoplay);
+  slider.addEventListener('mouseleave', startAutoplay);
+  slider.addEventListener('focusin', stopAutoplay);
+  slider.addEventListener('focusout', function (event) {
+    if (!slider.contains(event.relatedTarget)) startAutoplay();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopAutoplay();
+    else startAutoplay();
+  });
+  reducedMotion.addEventListener('change', function () {
+    stopAutoplay();
+    startAutoplay();
+  });
+
+  startAutoplay();
+})();
 
 </script>
 

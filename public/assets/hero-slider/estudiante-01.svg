@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Ilustración provisional de una estudiante preparándose para sus estudios">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#57c9d3"/><stop offset="1" stop-color="#16347f"/></linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8aa73"/><stop offset="1" stop-color="#9b563f"/></linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d8a8"/><stop offset="1" stop-color="#db8e78"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1260" cy="170" r="95" fill="#ffe5a7" opacity=".8"/>
+  <path d="M0 690Q330 560 690 690T1600 650V900H0Z" fill="#102960" opacity=".46"/>
+  <rect x="1010" y="95" width="430" height="360" rx="26" fill="#d8f4ec" opacity=".8"/>
+  <path d="M1225 95v360M1010 275h430" stroke="#fff" stroke-width="20" opacity=".75"/>
+  <path d="M1030 455h400v34h-400z" fill="#d29a6d"/>
+  <path d="M850 900q15-300 178-380 95-71 195-7 123 82 145 387Z" fill="url(#shirt)"/>
+  <path d="M1040 530q-24-115 35-195 44-62 119-51 93 13 113 115 10 54-22 136l-57 65-147-11Z" fill="#382b38"/>
+  <ellipse cx="1159" cy="383" rx="102" ry="129" fill="#b96e54"/>
+  <path d="M1055 358q14-116 117-118 112 4 136 100-54-47-107-55-52 48-146 57Z" fill="#302536"/>
+  <path d="M1097 393q23 10 42 0M1192 393q23 10 42 0" fill="none" stroke="#382b38" stroke-width="8" stroke-linecap="round"/>
+  <path d="M1156 468q31 23 62-2" fill="none" stroke="#713e3b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M967 684q110-73 198-7l112 112-66 89-216-91Z" fill="#e1a98a"/>
+  <path d="M536 710h662l95 48H430Z" fill="url(#desk)"/>
+  <path d="M510 758h718v142H510Z" fill="#89503f"/>
+  <path d="M590 663h263l57 38H540Z" fill="#fff3d4"/>
+  <path d="M632 676h177M632 687h155M632 698h138" stroke="#87a0b7" stroke-width="5"/>
+  <path d="M848 660h213v40H848z" fill="#275f78"/>
+</svg>

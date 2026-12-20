@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Ilustración provisional de un estudiante leyendo en un espacio de estudio">
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#779f86"/><stop offset="1" stop-color="#153b54"/></linearGradient>
+    <linearGradient id="book" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5df"/><stop offset="1" stop-color="#c5d5c6"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#room)"/>
+  <path d="M900 0h700v565H900z" fill="#d5ead6" opacity=".85"/>
+  <path d="M1245 0v565M900 280h700" stroke="#5d8a79" stroke-width="22"/>
+  <circle cx="1330" cy="170" r="80" fill="#f3d996" opacity=".88"/>
+  <path d="M0 710q380-120 740 0t860-30v220H0Z" fill="#142d48" opacity=".55"/>
+  <path d="M726 900q0-301 162-393 132-75 268 6 143 84 163 387Z" fill="#365b78"/>
+  <ellipse cx="1018" cy="366" rx="114" ry="142" fill="#d28c63"/>
+  <path d="M905 365q-8-155 113-172 122-5 132 151-37-52-82-63-68 44-163 39Z" fill="#362b2d"/>
+  <path d="M938 372q26-13 50 0M1050 372q26-13 50 0" stroke="#2c2630" stroke-width="9" stroke-linecap="round"/>
+  <path d="M1001 449q24 17 51 0" fill="none" stroke="#824f40" stroke-width="7" stroke-linecap="round"/>
+  <rect x="572" y="602" width="790" height="32" rx="16" fill="#d7a477"/>
+  <path d="M620 634h704v266H620z" fill="#a96b4a"/>
+  <path d="M775 554q127-81 254 0l87 102-88 84-207-126Z" fill="#e2bb8a"/>
+  <path d="M744 562l174-87 149 130-172 116z" fill="url(#book)"/>
+  <path d="M918 475l149 130 14 116-163-130z" fill="#fdf9ea"/>
+  <path d="M784 588l116-58M809 612l105-54M949 613l91 72M964 593l83 66" stroke="#7d9b91" stroke-width="6" opacity=".7"/>
+  <path d="M1250 550h88v52h-88zM1270 500h68v50h-68z" fill="#d98d58"/>
+</svg>
