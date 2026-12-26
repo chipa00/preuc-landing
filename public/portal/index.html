@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1270">
+  <meta name="description" content="Portal privado de apoderados PREUC · C">
+  <title>Portal de apoderados | PREUC · C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./portal.css">
+  <script type="module" src="./portal.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Volver a PREUC · C">
+      <span class="brand-mark">P<span>·</span>C</span>
+      <span><strong>PREUC · C</strong><small>Portal de apoderados</small></span>
+    </a>
+    <nav><a href="/">Volver al sitio</a><button id="sign-out" class="button button-quiet" hidden>Cerrar sesión</button></nav>
+  </header>
+  <main id="app" class="page-shell">
+    <section class="loading-card" aria-live="polite"><span class="loader"></span><p>Preparando tu portal…</p></section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer>PREUC · C · La Serena <span>Portal administrativo de pagos. La intranet académica utiliza una cuenta independiente.</span></footer>
+</body>
+</html>

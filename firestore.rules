@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Toda operación financiera o administrativa pasa por Functions + Admin SDK.
+    // El portal no escribe precios, estados, asociaciones ni comprobantes directamente.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
