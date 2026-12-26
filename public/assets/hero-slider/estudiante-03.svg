@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Ilustración provisional de una estudiante estudiando con sus apuntes">
+  <defs>
+    <linearGradient id="classroom" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c38d74"/><stop offset=".48" stop-color="#635d91"/><stop offset="1" stop-color="#132b60"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#d6e5f0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#classroom)"/>
+  <path d="M0 0h650v455H0z" fill="#f4d7a0" opacity=".48"/>
+  <path d="M218 0v455M432 0v455M0 228h650" stroke="#f8ead2" stroke-width="18" opacity=".7"/>
+  <rect x="700" y="110" width="690" height="300" rx="20" fill="#17344d" opacity=".75"/>
+  <path d="M754 170h510M754 220h420M754 270h465M754 320h365" stroke="#9fd3c4" stroke-width="12" stroke-linecap="round" opacity=".72"/>
+  <path d="M737 900q26-286 199-372 129-67 270 8 139 76 174 364Z" fill="#d8a8bd"/>
+  <ellipse cx="1061" cy="364" rx="112" ry="140" fill="#b77559"/>
+  <path d="M949 362q-4-143 110-170 119-12 140 124l-13 79q-36-87-94-117-61 54-151 84Z" fill="#292638"/>
+  <path d="M985 376h70M1080 376h64" stroke="#2f2938" stroke-width="10" stroke-linecap="round"/>
+  <path d="M1050 449q30 19 58 0" fill="none" stroke="#79473f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M853 620q106-65 200 3l82 105-85 72-198-114Z" fill="#c58678"/>
+  <path d="M565 681h782l-67 45H496Z" fill="#c39161"/>
+  <path d="M550 726h790v174H550z" fill="#775445"/>
+  <path d="M657 619l217-43 125 89-234 73z" fill="url(#paper)"/>
+  <path d="M874 576l125 89 19 73-122-90z" fill="#fffdf3"/>
+  <path d="M699 631l141-27M716 652l128-25M911 648l57 39M916 667l59 38" stroke="#7899b2" stroke-width="7" stroke-linecap="round"/>
+  <rect x="1180" y="620" width="42" height="62" rx="9" fill="#e8c35e" transform="rotate(18 1180 620)"/>
+</svg>
